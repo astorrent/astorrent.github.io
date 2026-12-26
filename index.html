@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F2142">
+<title>Bienvenido · AS Hoteles Torrent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAF7;--ink:#1A1A1A;--navy:#1F3A63;--deep:#0F2142;--muted:#6A6A66;--line:#DEDCD6;--ph:#ECE9E1;--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--ink);font:400 17px/1.55 var(--f);-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.logo{display:block;height:auto}
+
+/* PORTADA */
+.hero{position:fixed;inset:0;z-index:0;height:100svh;color:#fff;overflow:hidden;background:radial-gradient(120% 90% at 20% 10%,#2A4D7D 0%,var(--deep) 62%)}
+.hero .bg{position:absolute;inset:-4%;background:url("fotos/portada.jpg") center/cover no-repeat;animation:kb 22s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,33,66,.55) 0%,rgba(15,33,66,.1) 38%,rgba(15,33,66,.88) 100%)}
+.hero .in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding:max(28px,env(safe-area-inset-top)) 28px max(34px,env(safe-area-inset-bottom));max-width:620px;margin:0 auto}
+.hero .logo{width:92px;color:#fff;animation:fade 1.2s .1s both}
+.hero h1{font-weight:300;font-size:clamp(60px,19vw,104px);line-height:.95;letter-spacing:-.045em}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .l span{display:block;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .l:nth-child(2) span{animation-delay:.18s}
+.hero .tag{margin-top:18px;font-size:18px;opacity:.9;animation:fade 1.2s .7s both}
+.go{margin-top:34px;display:inline-flex;align-items:center;gap:12px;align-self:flex-start;text-decoration:none;font-weight:500;color:var(--deep);background:#fff;padding:14px 22px;border-radius:999px;animation:fade 1.2s 1s both}
+.go svg{width:18px;height:18px;animation:bob 1.8s ease-in-out infinite}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes bob{50%{transform:translateY(4px)}}
+
+/* HOJA QUE SUBE SOBRE LA PORTADA */
+.spacer{height:calc(100svh - 30px)}
+.sheet{position:relative;z-index:2;background:var(--bg);border-radius:30px 30px 0 0;box-shadow:0 -20px 50px rgba(15,33,66,.35);padding:12px 0 0}
+.c{max-width:520px;margin:0 auto;padding:0 24px}
+.grip{width:44px;height:4px;border-radius:4px;background:var(--line);margin:8px auto 28px}
+section{margin-bottom:72px}
+h2{color:var(--navy);font-weight:300;font-size:clamp(34px,10vw,44px);line-height:1.05;letter-spacing:-.035em;margin-bottom:22px}
+.nota{color:var(--muted);font-size:15px}
+p+p{margin-top:8px}
+
+/* Acceso rápido */
+.access{background:var(--deep);color:#fff;border-radius:24px;padding:8px 22px;margin-top:-10px}
+.dato{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.dato:last-child{border:0}
+.dato small{display:block;color:rgba(255,255,255,.62);font-size:14px}
+.dato b{font-weight:400;font-size:24px;letter-spacing:.01em;word-break:break-all}
+button.copy{font:500 14px var(--f);color:#fff;background:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:9px 16px;min-width:92px;cursor:pointer;transition:background .2s,color .2s}
+button.copy.ok{background:#fff;color:var(--deep)}
+
+/* Desayuno */
+.estado{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:500;color:var(--navy);margin-bottom:18px}
+.estado i{width:9px;height:9px;border-radius:50%;background:#B9B6AD}
+.estado.on i{background:#2E9B63;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,155,99,.5)}100%{box-shadow:0 0 0 10px rgba(46,155,99,0)}}
+.hora{font-weight:300;font-size:clamp(52px,16vw,72px);letter-spacing:-.045em;line-height:1}
+.track{position:relative;height:6px;background:var(--line);border-radius:6px;margin:26px 0 8px}
+.track .band{position:absolute;left:31.25%;width:14.58%;top:0;bottom:0;background:var(--navy);border-radius:6px}
+.track .now{position:absolute;top:-5px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);border:3px solid var(--ink);display:none}
+.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.precios{display:grid;grid-template-columns:repeat(3,1fr);margin:34px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.precios div{padding:20px 12px 20px 0}
+.precios div+div{padding-left:14px;border-left:1px solid var(--line)}
+.precios b{display:block;color:var(--navy);font-weight:400;font-size:27px;letter-spacing:-.02em}
+.precios span{display:block;font-size:15px;margin-top:2px}
+.precios em{display:block;font-style:normal;color:var(--muted);font-size:13px;line-height:1.35;margin-top:2px}
+@media (max-width:400px){.precios{grid-template-columns:1fr}.precios div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+
+.precios.dos{grid-template-columns:1fr 1fr;margin-top:26px}
+.precios.dos div+div{padding-left:14px;border-left:1px solid var(--line);border-top:0}
+.precios .t{font-size:23px;white-space:nowrap}
+
+/* Secciones desplegables */
+.grip{margin-bottom:20px}
+.acc{border-top:1px solid var(--line)}
+.acc:last-of-type{border-bottom:1px solid var(--line);margin-bottom:64px}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0}
+.acc summary::-webkit-details-marker{display:none}
+.acc h2{margin:0;font-size:clamp(30px,9vw,38px)}
+.acc summary small{display:block;color:var(--muted);font-size:15px;margin-top:6px}
+.ico{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--navy);transition:background .25s,transform .35s}
+.ico::before,.ico::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:var(--navy);transform:translate(-50%,-50%);transition:background .25s,transform .35s}
+.ico::after{transform:translate(-50%,-50%) rotate(90deg)}
+.acc[open] .ico{background:var(--navy)}
+.acc[open] .ico::before,.acc[open] .ico::after{background:#fff}
+.acc[open] .ico::after{transform:translate(-50%,-50%) rotate(0)}
+.acc-body{padding:2px 0 40px}
+.acc[open] .acc-body{animation:abrir .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes abrir{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* Fotos */
+.ph{position:relative;aspect-ratio:4/3;background:var(--ph);margin-top:28px;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:16px}
+.ph::before{content:attr(data-file);color:#8C8A83;font-size:14px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1),transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.ph.in img{clip-path:inset(0);transform:none}
+.cap{color:var(--muted);font-size:14px;margin-top:10px}
+
+/* Info */
+.lista div{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.lista div:first-child{border-top:1px solid var(--line)}
+.lista span{color:var(--muted)}
+.lista b{font-weight:500;text-align:right;word-break:break-word}
+.enlaces{display:grid;gap:10px;margin-top:28px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:500;padding:16px;border:1px solid var(--ink);border-radius:999px;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.fill{background:var(--deep);border-color:var(--deep);color:#fff}
+footer{background:var(--deep);color:rgba(255,255,255,.7);text-align:center;padding:48px 24px calc(40px + env(safe-area-inset-bottom));font-size:15px}
+footer .logo{width:64px;color:#fff;margin:0 auto 16px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ph img{clip-path:none;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 644 546">
+<path d="M 453.50 369.03 C 392.17 355.66 354.01 311.04 353.46 247.56 Q 353.46 247.00 354.01 247.00 L 415.03 247.00 Q 415.70 247.00 415.71 247.67 C 416.57 311.08 471.19 328.24 524.00 322.25 C 544.97 319.87 567.26 310.42 576.76 290.05 Q 584.47 273.51 579.52 254.97 Q 573.91 233.95 553.52 226.20 C 542.10 221.86 531.29 218.39 518.66 215.16 Q 461.08 200.45 439.01 194.22 C 397.73 182.56 368.71 153.86 366.87 109.43 C 364.27 46.62 414.94 10.26 471.98 2.67 C 546.91 -7.30 632.58 26.17 633.49 114.24 Q 633.49 114.75 632.98 114.75 L 571.77 114.75 A 0.57 0.57 0.0 0 1 571.20 114.22 C 567.58 63.12 527.22 48.71 482.69 52.73 C 454.78 55.26 427.39 69.01 429.29 101.54 C 430.73 126.28 450.44 138.55 472.54 144.35 Q 514.13 155.26 555.60 166.58 C 574.84 171.83 588.41 175.67 603.41 185.84 C 632.31 205.46 646.18 239.23 643.12 273.65 C 634.89 366.48 525.81 384.78 453.50 369.03 Z"/>
+<path fill-rule="evenodd" d="M 137.63 9.50 L 203.32 9.50 A 0.46 0.46 0.0 0 1 203.75 9.80 L 340.27 365.13 A 0.46 0.46 0.0 0 1 339.84 365.75 L 274.15 365.75 A 0.46 0.46 0.0 0 1 273.71 365.44 L 240.71 271.81 A 0.46 0.46 0.0 0 0 240.27 271.50 L 98.74 271.50 A 0.46 0.46 0.0 0 0 98.31 271.81 L 64.91 365.44 A 0.46 0.46 0.0 0 1 64.48 365.75 L 1.06 365.75 A 0.46 0.46 0.0 0 1 0.63 365.12 L 137.20 9.79 A 0.46 0.46 0.0 0 1 137.63 9.50 Z M 170.88 71.01 A 0.90 0.90 0.0 0 0 169.18 71.01 L 115.80 222.80 A 0.90 0.90 0.0 0 0 116.65 224.00 L 222.93 224.00 A 0.90 0.90 0.0 0 0 223.78 222.80 L 170.88 71.01 Z"/>
+<path d="M 103.44 531.81 C 66.95 501.22 85.53 442.29 132.75 436.62 Q 133.21 436.57 133.54 436.91 L 134.99 438.40 Q 135.51 438.93 134.83 439.22 C 99.39 454.21 105.07 503.98 138.78 516.90 C 156.62 523.74 178.00 518.97 188.28 501.60 C 189.04 500.31 190.34 499.71 191.66 500.39 A 0.90 0.90 0.0 0 1 192.11 501.40 Q 185.07 528.80 161.37 539.79 C 142.01 548.77 119.82 545.55 103.44 531.81 Z"/>
+<path d="M 629.04 510.43 C 622.83 489.14 586.67 499.01 580.95 473.56 C 575.05 447.35 596.67 433.09 620.41 439.90 C 632.02 443.23 637.05 454.48 636.52 466.23 Q 636.49 466.75 635.97 466.75 L 628.05 466.75 Q 627.58 466.75 627.54 466.28 C 626.77 456.88 623.89 448.41 613.57 446.71 C 589.16 442.66 579.61 472.00 600.83 482.75 C 614.61 489.73 634.58 489.96 638.59 508.69 C 640.95 519.73 638.37 532.11 629.34 539.20 C 617.89 548.18 594.56 548.23 584.67 536.48 C 579.14 529.91 577.49 520.71 578.05 512.40 Q 578.09 511.75 578.75 511.75 L 586.71 511.75 Q 587.31 511.75 587.28 512.35 C 586.17 531.65 598.89 542.88 617.95 536.04 C 628.72 532.17 632.14 521.07 629.04 510.43 Z"/>
+<path d="M 51.25 483.77 L 51.25 440.48 A 0.48 0.48 0.0 0 1 51.73 440.00 L 60.02 440.00 A 0.48 0.48 0.0 0 1 60.50 440.48 L 60.50 543.27 A 0.48 0.48 0.0 0 1 60.02 543.75 L 51.73 543.75 A 0.48 0.48 0.0 0 1 51.25 543.27 L 51.25 492.48 A 0.48 0.48 0.0 0 0 50.77 492.00 L 11.23 492.00 A 0.48 0.48 0.0 0 0 10.75 492.48 L 10.75 543.27 A 0.48 0.48 0.0 0 1 10.27 543.75 L 1.97 543.74 A 0.48 0.48 0.0 0 1 1.49 543.26 L 1.50 440.48 A 0.48 0.48 0.0 0 1 1.98 440.00 L 10.27 440.00 A 0.48 0.48 0.0 0 1 10.75 440.48 L 10.75 483.77 A 0.48 0.48 0.0 0 0 11.23 484.25 L 50.77 484.25 A 0.48 0.48 0.0 0 0 51.25 483.77 Z"/>
+<path d="M 197.27 447.48 L 197.21 440.54 A 0.53 0.53 0.0 0 1 197.74 440.00 L 259.47 440.00 A 0.53 0.53 0.0 0 1 260.00 440.53 L 260.00 447.47 A 0.53 0.53 0.0 0 1 259.47 448.00 L 233.78 448.00 A 0.53 0.53 0.0 0 0 233.25 448.53 L 233.25 543.22 A 0.53 0.53 0.0 0 1 232.72 543.75 L 224.53 543.75 A 0.53 0.53 0.0 0 1 224.00 543.22 L 224.00 448.53 A 0.53 0.53 0.0 0 0 223.47 448.00 L 197.80 448.00 A 0.53 0.53 0.0 0 1 197.27 447.48 Z"/>
+<path d="M 310.75 536.00 L 353.23 536.00 A 0.52 0.52 0.0 0 1 353.75 536.52 L 353.75 543.23 A 0.52 0.52 0.0 0 1 353.23 543.75 L 301.52 543.75 A 0.52 0.52 0.0 0 1 301.00 543.23 L 301.00 440.52 A 0.52 0.52 0.0 0 1 301.52 440.00 L 351.91 440.00 A 0.52 0.52 0.0 0 1 352.43 440.51 L 352.53 447.47 A 0.52 0.52 0.0 0 1 352.01 448.00 L 310.75 448.00 A 0.52 0.52 0.0 0 0 310.23 448.52 L 310.26 485.23 A 0.52 0.52 0.0 0 0 310.78 485.75 L 349.08 485.75 A 0.52 0.52 0.0 0 1 349.60 486.28 L 349.46 492.99 A 0.52 0.52 0.0 0 1 348.94 493.50 L 310.78 493.50 A 0.52 0.52 0.0 0 0 310.26 494.02 L 310.23 535.48 A 0.52 0.52 0.0 0 0 310.75 536.00 Z"/>
+<path d="M 407.27 536.00 L 449.23 536.00 A 0.52 0.52 0.0 0 1 449.75 536.52 L 449.75 543.23 A 0.52 0.52 0.0 0 1 449.23 543.75 L 398.01 543.75 A 0.52 0.52 0.0 0 1 397.49 543.23 L 397.50 440.52 A 0.52 0.52 0.0 0 1 398.02 440.00 L 406.23 440.00 A 0.52 0.52 0.0 0 1 406.75 440.52 L 406.75 535.48 A 0.52 0.52 0.0 0 0 407.27 536.00 Z"/>
+<path d="M 497.75 493.97 L 497.75 535.53 A 0.47 0.47 0.0 0 0 498.22 536.00 L 540.78 536.00 A 0.47 0.47 0.0 0 1 541.25 536.47 L 541.25 543.28 A 0.47 0.47 0.0 0 1 540.78 543.75 L 488.97 543.75 A 0.47 0.47 0.0 0 1 488.50 543.28 L 488.49 440.47 A 0.47 0.47 0.0 0 1 488.96 440.00 L 539.35 440.00 A 0.47 0.47 0.0 0 1 539.82 440.47 L 539.82 447.53 A 0.47 0.47 0.0 0 1 539.35 448.00 L 498.22 448.00 A 0.47 0.47 0.0 0 0 497.75 448.47 L 497.75 485.28 A 0.47 0.47 0.0 0 0 498.22 485.75 L 536.50 485.75 A 0.47 0.47 0.0 0 1 536.97 486.21 L 537.08 493.02 A 0.47 0.47 0.0 0 1 536.61 493.50 L 498.22 493.50 A 0.47 0.47 0.0 0 0 497.75 493.97 Z"/>
+</symbol></svg>
+
+<!-- PORTADA: foto a pantalla completa. Guarda la imagen como fotos/portada.jpg (vertical, mejor 1200x1800) -->
+<div class="hero" id="hero">
+  <div class="bg"></div>
+  <div class="in">
+    <svg class="logo" viewBox="0 0 644 546" fill="currentColor" role="img" aria-label="AS Hoteles"><use href="#logo"/></svg>
+    <div>
+      <h1><span class="l"><span>Bienvenido</span></span><span class="l"><span>a casa</span></span></h1>
+      <p class="tag">AS Hoteles Torrent</p>
+      <a class="go" href="#info">Ver información
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+<div class="spacer"></div>
+
+<main class="sheet" id="info">
+<div class="c">
+  <div class="grip"></div>
+
+  <details class="acc" open>
+    <summary><div><h2>Conéctate</h2><small>Red y contraseña del wifi</small></div><i class="ico" aria-hidden="true"></i></summary>
+    <div class="acc-body">
+    <div class="access">
+      <!-- CAMBIA: nombre de la red wifi -->
+      <div class="dato"><div><small>Wifi · red</small><b id="red">NOMBRE_DE_LA_RED</b></div><button class="copy" data-copy="red">Copiar</button></div>
+      <div class="dato"><div><small>Wifi · contraseña</small><b id="pass">ashawfon</b></div><button class="copy" data-copy="pass">Copiar</button></div>
+    </div>
+    </div>
+  </details>
+
+  <details class="acc">
+    <summary><div><h2>Parking</h2><small>Código y cómo llegar</small></div><i class="ico" aria-hidden="true"></i></summary>
+    <div class="acc-body">
+    <p>Introduce el código <b style="font-weight:600">1492E</b> en la entrada.</p>
+    <!-- FOTO DEL PARKING: fotos/parking.jpg -->
+    <div class="ph" data-file="fotos/parking.jpg"><img src="fotos/parking.jpg" alt="Entrada del parking de AS Hoteles" onerror="this.remove()"></div>
+    <p class="cap">Entrada del parking</p>
+    </div>
+  </details>
+
+  <details class="acc">
+    <summary><div><h2>Desayuno buffet</h2><small>07:30 – 11:00 · precios</small></div><i class="ico" aria-hidden="true"></i></summary>
+    <div class="acc-body">
+    <div class="estado" id="estado"><i></i><span>Horario de hoy</span></div>
+    <div class="hora">07:30 – 11:00</div>
+    <div class="track" aria-hidden="true"><div class="band"></div><div class="now" id="now"></div></div>
+    <div class="ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+    <p class="nota" style="margin-top:14px">o hasta que se sirvan todos los desayunos previstos</p>
+
+    <div class="precios">
+      <div><b>10,95 €</b><span>Anticipado</span><em>reserva el día anterior</em></div>
+      <div><b>12,00 €</b><span>General</span><em>en el momento</em></div>
+      <div><b>5,00 €</b><span>Niños</span><em>hasta 4 años</em></div>
+    </div>
+    <p class="nota">Recomendamos contratarlo en el check-in.</p>
+    <p style="margin-top:20px">Consumo exclusivo en el salón del buffet.</p>
+    <p class="nota">La cafetería anexa es un negocio independiente y no está incluida en este servicio.</p>
+
+    </div>
+  </details>
+
+  <details class="acc">
+    <summary><div><h2>Restaurante</h2><small>Comidas y cenas</small></div><i class="ico" aria-hidden="true"></i></summary>
+    <div class="acc-body">
+    <div class="precios dos">
+      <div><b class="t">12:00–15:30</b><span>Comidas</span></div>
+      <div><b class="t">19:00–22:30</b><span>Cenas</span></div>
+    </div>
+    <p>Fuera de estos horarios, el restaurante ofrece opciones de comida las 24 horas.</p>
+    <!-- FOTO DEL RESTAURANTE: fotos/restaurante.jpg -->
+    <div class="ph" data-file="fotos/restaurante.jpg"><img src="fotos/restaurante.jpg" alt="Platos del restaurante" style="object-position:50% 60%" onerror="this.remove()"></div>
+    <p class="cap">Nuestro restaurante</p>
+    </div>
+  </details>
+
+  <details class="acc">
+    <summary><div><h2>Check-out</h2><small>12:00 · late check-out</small></div><i class="ico" aria-hidden="true"></i></summary>
+    <div class="acc-body">
+    <div class="hora">12:00</div>
+    <p class="nota" style="margin-top:12px">¿Necesitas más tiempo? Puedes ampliar la salida con late check-out.</p>
+    <div class="precios dos">
+      <div><b>15 €</b><span>Hasta las 14:00</span></div>
+      <div><b>22 €</b><span>Hasta las 16:00</span></div>
+    </div>
+    </div>
+  </details>
+
+  <details class="acc">
+    <summary><div><h2>Info general</h2><small>Contacto, mascotas y facturas</small></div><i class="ico" aria-hidden="true"></i></summary>
+    <div class="acc-body">
+    <div class="lista">
+      <div><span>Mascotas</span><b>12 € / noche</b></div>
+      <div><span>Teléfono</span><b>659 512 520</b></div>
+      <div><span>Correo</span><b>astorrent@areas.com</b></div>
+    </div>
+    <p style="margin-top:24px"><b style="font-weight:600">Fumadores.</b> Las habitaciones son libres de humo. Su incumplimiento conlleva un recargo.</p>
+    <p class="nota">Facturas disponibles bajo petición por correo.</p>
+    <a class="btn" style="margin-top:14px" href="mailto:astorrent@areas.com?subject=Solicitud%20de%20factura&body=Hola%2C%20quisiera%20solicitar%20la%20factura%20de%20mi%20estancia.%0A%0ANombre%20completo%3A%0AC%C3%B3digo%20de%20reserva%3A%0AN%C3%BAmero%20de%20habitaci%C3%B3n%3A%0A(Con%20uno%20de%20los%20dos%20es%20suficiente)%0AFechas%20de%20la%20estancia%3A%0ADatos%20de%20facturaci%C3%B3n%20(nombre%20o%20empresa%2C%20NIF%2FCIF%20y%20direcci%C3%B3n)%3A%0A">Solicitar factura</a>
+    <div class="enlaces">
+      <a class="btn fill" href="tel:+34659512520">Llamar al hotel</a>
+      <a class="btn" href="mailto:astorrent@areas.com">Escribir un correo</a>
+    </div>
+    </div>
+  </details>
+</div>
+<footer>
+  <svg class="logo" viewBox="0 0 644 546" fill="currentColor" aria-hidden="true"><use href="#logo"/></svg>
+  Gracias por alojarte con nosotros.
+</footer>
+</main>
+
+<script>
+(function(){
+  /* La portada se desvanece al subir la hoja */
+  var hero=document.getElementById('hero'),inn=hero.querySelector('.in'),bg=hero.querySelector('.bg'),tick=false;
+  function onScroll(){
+    var h=window.innerHeight,y=window.scrollY,p=Math.min(1,y/h);
+    inn.style.opacity=Math.max(0,1-p*1.5);
+    inn.style.transform='translateY('+(-p*40)+'px)';
+    bg.style.opacity=1-p*.5;
+    hero.style.visibility=y>h*1.05?'hidden':'visible';
+    tick=false;
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+
+  /* Copiar */
+  document.querySelectorAll('button.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.dataset.copy).textContent.trim();
+      var done=function(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1800)};
+      if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,done)}else{done()}
+    });
+  });
+
+  /* Fotos: se destapan al llegar a ellas */
+  var phs=document.querySelectorAll('.ph');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});
+    phs.forEach(function(p){io.observe(p)});
+  }else{phs.forEach(function(p){p.classList.add('in')})}
+
+  /* Estado del desayuno según la hora de Madrid */
+  try{
+    var parts=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    var H=+parts.find(function(x){return x.type==='hour'}).value%24,M=+parts.find(function(x){return x.type==='minute'}).value;
+    var m=H*60+M,open=m>=450&&m<660,est=document.getElementById('estado');
+    est.classList.toggle('on',open);
+    est.querySelector('span').textContent=open?'Abierto ahora · hasta las 11:00':(m<450?'Cerrado · abre hoy a las 07:30':'Cerrado · abre mañana a las 07:30');
+    var n=document.getElementById('now');n.style.left=(m/1440*100)+'%';n.style.display='block';
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
