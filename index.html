@@ -114,6 +114,15 @@ button.copy.ok{background:#fff;color:var(--deep)}
 footer{background:var(--deep);color:rgba(255,255,255,.7);text-align:center;padding:48px 24px calc(40px + env(safe-area-inset-bottom));font-size:15px}
 footer .logo{width:64px;color:#fff;margin:0 auto 16px}
 
+
+/* Idioma */
+.lang{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lang button{font:500 13px var(--f);letter-spacing:.05em;color:#fff;background:none;border:0;border-radius:999px;padding:9px 13px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--deep)}
+.hero .lang{position:absolute;top:max(22px,env(safe-area-inset-top));right:22px;z-index:2;animation:fade 1.2s .3s both}
+.lang.dark{display:flex;width:max-content;margin:0 0 20px auto;background:#EDEBE5}
+.lang.dark button{color:var(--ink)}
+.lang.dark button[aria-pressed="true"]{background:var(--deep);color:#fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ph img{clip-path:none;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -135,11 +144,12 @@ footer .logo{width:64px;color:#fff;margin:0 auto 16px}
 <div class="hero" id="hero">
   <div class="bg"></div>
   <div class="in">
+    <div class="lang" role="group" aria-label="Idioma · Language · Langue"><button data-l="es" aria-pressed="false">ES</button><button data-l="en" aria-pressed="false">EN</button><button data-l="fr" aria-pressed="false">FR</button></div>
     <svg class="logo" viewBox="0 0 644 546" fill="currentColor" role="img" aria-label="AS Hoteles"><use href="#logo"/></svg>
     <div>
-      <h1><span class="l"><span>Bienvenido</span></span><span class="l"><span>a casa</span></span></h1>
+      <h1><span class="l"><span data-i18n="h1a">Bienvenido</span></span><span class="l"><span data-i18n="h1b">a casa</span></span></h1>
       <p class="tag">AS Hoteles Torrent</p>
-      <a class="go" href="#info">Ver información
+      <a class="go" href="#info"><span data-i18n="go">Ver información</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
       </a>
     </div>
@@ -150,96 +160,97 @@ footer .logo{width:64px;color:#fff;margin:0 auto 16px}
 <main class="sheet" id="info">
 <div class="c">
   <div class="grip"></div>
+  <div class="lang dark" role="group" aria-label="Idioma · Language · Langue"><button data-l="es" aria-pressed="false">ES</button><button data-l="en" aria-pressed="false">EN</button><button data-l="fr" aria-pressed="false">FR</button></div>
 
   <details class="acc" open>
-    <summary><div><h2>Conéctate</h2><small>Red y contraseña del wifi</small></div><i class="ico" aria-hidden="true"></i></summary>
+    <summary><div><h2 data-i18n="c_t">Conéctate</h2><small data-i18n="c_s">Red y contraseña del wifi</small></div><i class="ico" aria-hidden="true"></i></summary>
     <div class="acc-body">
     <div class="access">
       <!-- CAMBIA: nombre de la red wifi -->
-      <div class="dato"><div><small>Wifi · red</small><b id="red">AS HOTELES</b></div><button class="copy" data-copy="red">Copiar</button></div>
-      <div class="dato"><div><small>Wifi · contraseña</small><b id="pass">ashawfon</b></div><button class="copy" data-copy="pass">Copiar</button></div>
+      <div class="dato"><div><small data-i18n="w_red">Wifi · red</small><b id="red">AS HOTELES</b></div><button class="copy" data-copy="red" data-i18n="copy">Copiar</button></div>
+      <div class="dato"><div><small data-i18n="w_pass">Wifi · contraseña</small><b id="pass">ashawfon</b></div><button class="copy" data-copy="pass" data-i18n="copy">Copiar</button></div>
     </div>
     </div>
   </details>
 
   <details class="acc">
-    <summary><div><h2>Parking</h2><small>Código y cómo llegar</small></div><i class="ico" aria-hidden="true"></i></summary>
+    <summary><div><h2 data-i18n="p_t">Parking</h2><small data-i18n="p_s">Código y cómo llegar</small></div><i class="ico" aria-hidden="true"></i></summary>
     <div class="acc-body">
-    <p>Introduce el código <b style="font-weight:600">1492E</b> en la entrada.</p>
+    <p data-i18n="p_txt">Introduce el código <b style="font-weight:600">1492E</b> en la entrada.</p>
     <!-- FOTO DEL PARKING: fotos/parking.jpg -->
     <div class="ph" data-file="fotos/parking.jpg"><img src="fotos/parking.jpg" alt="Entrada del parking de AS Hoteles" onerror="this.remove()"></div>
-    <p class="cap">Entrada del parking</p>
+    <p class="cap" data-i18n="cap_p">Entrada del parking</p>
     </div>
   </details>
 
   <details class="acc">
-    <summary><div><h2>Desayuno buffet</h2><small>07:30 – 11:00 · precios</small></div><i class="ico" aria-hidden="true"></i></summary>
+    <summary><div><h2 data-i18n="d_t">Desayuno buffet</h2><small data-i18n="d_s">07:30 – 11:00 · precios</small></div><i class="ico" aria-hidden="true"></i></summary>
     <div class="acc-body">
     <div class="estado" id="estado"><i></i><span>Horario de hoy</span></div>
     <div class="hora">07:30 – 11:00</div>
     <div class="track" aria-hidden="true"><div class="band"></div><div class="now" id="now"></div></div>
     <div class="ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-    <p class="nota" style="margin-top:14px">o hasta que se sirvan todos los desayunos previstos</p>
+    <p class="nota" data-i18n="d_n1" style="margin-top:14px">o hasta que se sirvan todos los desayunos previstos</p>
 
     <div class="precios">
-      <div><b>10,95 €</b><span>Anticipado</span><em>reserva el día anterior</em></div>
-      <div><b>12,00 €</b><span>General</span><em>en el momento</em></div>
-      <div><b>5,00 €</b><span>Niños</span><em>hasta 4 años</em></div>
+      <div><b>10,95 €</b><span data-i18n="d_a">Anticipado</span><em data-i18n="d_a2">reserva el día anterior</em></div>
+      <div><b>12,00 €</b><span data-i18n="d_g">General</span><em data-i18n="d_g2">en el momento</em></div>
+      <div><b>5,00 €</b><span data-i18n="d_k">Niños</span><em data-i18n="d_k2">hasta 4 años</em></div>
     </div>
-    <p class="nota">Recomendamos contratarlo en el check-in.</p>
-    <p style="margin-top:20px">Consumo exclusivo en el salón del buffet.</p>
-    <p class="nota">La cafetería anexa es un negocio independiente y no está incluida en este servicio.</p>
+    <p class="nota" data-i18n="d_rec">Recomendamos contratarlo en el check-in.</p>
+    <p data-i18n="d_ex" style="margin-top:20px">Consumo exclusivo en el salón del buffet.</p>
+    <p class="nota" data-i18n="d_caf">La cafetería anexa es un negocio independiente y no está incluida en este servicio.</p>
 
     </div>
   </details>
 
   <details class="acc">
-    <summary><div><h2>Restaurante</h2><small>Comidas y cenas</small></div><i class="ico" aria-hidden="true"></i></summary>
+    <summary><div><h2 data-i18n="r_t">Restaurante</h2><small data-i18n="r_s">Comidas y cenas</small></div><i class="ico" aria-hidden="true"></i></summary>
     <div class="acc-body">
     <div class="precios dos">
-      <div><b class="t">12:00–15:30</b><span>Comidas</span></div>
-      <div><b class="t">19:00–22:30</b><span>Cenas</span></div>
+      <div><b class="t">12:00–15:30</b><span data-i18n="r_c">Comidas</span></div>
+      <div><b class="t">19:00–22:30</b><span data-i18n="r_d">Cenas</span></div>
     </div>
-    <p>Fuera de estos horarios, el restaurante ofrece opciones de comida las 24 horas.</p>
+    <p data-i18n="r_24">Fuera de estos horarios, el restaurante ofrece opciones de comida las 24 horas.</p>
     <!-- FOTO DEL RESTAURANTE: fotos/restaurante.jpg -->
     <div class="ph" data-file="fotos/restaurante.jpg"><img src="fotos/restaurante.jpg" alt="Platos del restaurante" style="object-position:50% 60%" onerror="this.remove()"></div>
-    <p class="cap">Nuestro restaurante</p>
+    <p class="cap" data-i18n="cap_r">Nuestro restaurante</p>
     </div>
   </details>
 
   <details class="acc">
-    <summary><div><h2>Check-out</h2><small>12:00 · late check-out</small></div><i class="ico" aria-hidden="true"></i></summary>
+    <summary><div><h2 data-i18n="o_t">Check-out</h2><small data-i18n="o_s">12:00 · late check-out</small></div><i class="ico" aria-hidden="true"></i></summary>
     <div class="acc-body">
     <div class="hora">12:00</div>
-    <p class="nota" style="margin-top:12px">¿Necesitas más tiempo? Puedes ampliar la salida con late check-out.</p>
+    <p class="nota" data-i18n="o_n" style="margin-top:12px">¿Necesitas más tiempo? Puedes ampliar la salida con late check-out.</p>
     <div class="precios dos">
-      <div><b>15 €</b><span>Hasta las 14:00</span></div>
-      <div><b>22 €</b><span>Hasta las 16:00</span></div>
+      <div><b>15 €</b><span data-i18n="o_14">Hasta las 14:00</span></div>
+      <div><b>22 €</b><span data-i18n="o_16">Hasta las 16:00</span></div>
     </div>
     </div>
   </details>
 
   <details class="acc">
-    <summary><div><h2>Info general</h2><small>Contacto, mascotas y facturas</small></div><i class="ico" aria-hidden="true"></i></summary>
+    <summary><div><h2 data-i18n="i_t">Info general</h2><small data-i18n="i_s">Contacto, mascotas y facturas</small></div><i class="ico" aria-hidden="true"></i></summary>
     <div class="acc-body">
     <div class="lista">
-      <div><span>Mascotas</span><b>12 € / noche</b></div>
-      <div><span>Teléfono</span><b>659 512 520</b></div>
-      <div><span>Correo</span><b>astorrent@areas.com</b></div>
+      <div><span data-i18n="i_m">Mascotas</span><b data-i18n="i_mp">12 € / noche</b></div>
+      <div><span data-i18n="i_tel">Teléfono</span><b>659 512 520</b></div>
+      <div><span data-i18n="i_mail">Correo</span><b>astorrent@areas.com</b></div>
     </div>
-    <p style="margin-top:24px"><b style="font-weight:600">Fumadores.</b> Las habitaciones son libres de humo. Su incumplimiento conlleva un recargo.</p>
-    <p class="nota">Facturas disponibles bajo petición por correo.</p>
-    <a class="btn" style="margin-top:14px" href="mailto:astorrent@areas.com?subject=Solicitud%20de%20factura&body=Hola%2C%20quisiera%20solicitar%20la%20factura%20de%20mi%20estancia.%0A%0ANombre%20completo%3A%0AC%C3%B3digo%20de%20reserva%3A%0AN%C3%BAmero%20de%20habitaci%C3%B3n%3A%0A(Con%20uno%20de%20los%20dos%20es%20suficiente)%0AFechas%20de%20la%20estancia%3A%0ADatos%20de%20facturaci%C3%B3n%20(nombre%20o%20empresa%2C%20NIF%2FCIF%20y%20direcci%C3%B3n)%3A%0A">Solicitar factura</a>
+    <p data-i18n="i_f" style="margin-top:24px"><b style="font-weight:600">Fumadores.</b> Las habitaciones son libres de humo. Su incumplimiento conlleva un recargo.</p>
+    <p class="nota" data-i18n="i_fac">Facturas disponibles bajo petición por correo.</p>
+    <a class="btn" style="margin-top:14px" href="mailto:astorrent@areas.com?subject=Solicitud%20de%20factura&body=Hola%2C%20quisiera%20solicitar%20la%20factura%20de%20mi%20estancia.%0A%0ANombre%20completo%3A%0AC%C3%B3digo%20de%20reserva%3A%0AN%C3%BAmero%20de%20habitaci%C3%B3n%3A%0A(Con%20uno%20de%20los%20dos%20es%20suficiente)%0AFechas%20de%20la%20estancia%3A%0ADatos%20de%20facturaci%C3%B3n%20(nombre%20o%20empresa%2C%20NIF%2FCIF%20y%20direcci%C3%B3n)%3A%0A" id="btnFactura" data-i18n="i_btn">Solicitar factura</a>
     <div class="enlaces">
-      <a class="btn fill" href="tel:+34659512520">Llamar al hotel</a>
-      <a class="btn" href="mailto:astorrent@areas.com">Escribir un correo</a>
+      <a class="btn fill" href="tel:+34659512520" data-i18n="i_call">Llamar al hotel</a>
+      <a class="btn" href="mailto:astorrent@areas.com" data-i18n="i_mail2">Escribir un correo</a>
     </div>
     </div>
   </details>
 </div>
 <footer>
   <svg class="logo" viewBox="0 0 644 546" fill="currentColor" aria-hidden="true"><use href="#logo"/></svg>
-  Gracias por alojarte con nosotros.
+  <span data-i18n="foot">Gracias por alojarte con nosotros.</span>
 </footer>
 </main>
 
@@ -258,12 +269,93 @@ footer .logo{width:64px;color:#fff;margin:0 auto 16px}
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
   onScroll();
 
+  /* Idiomas */
+  var T={
+  es:{title:"Bienvenido · AS Hoteles Torrent",h1a:"Bienvenido",h1b:"a casa",go:"Ver información",
+   c_t:"Conéctate",c_s:"Red y contraseña del wifi",w_red:"Wifi · red",w_pass:"Wifi · contraseña",copy:"Copiar",copied:"Copiado",
+   p_t:"Parking",p_s:"Código y cómo llegar",p_txt:'Introduce el código <b style="font-weight:600">1492E</b> en la entrada.',cap_p:"Entrada del parking",
+   d_t:"Desayuno buffet",d_s:"07:30 – 11:00 · precios",d_n1:"o hasta que se sirvan todos los desayunos previstos",
+   d_a:"Anticipado",d_a2:"reserva el día anterior",d_g:"General",d_g2:"en el momento",d_k:"Niños",d_k2:"hasta 4 años",
+   d_rec:"Recomendamos contratarlo en el check-in.",d_ex:"Consumo exclusivo en el salón del buffet.",
+   d_caf:"La cafetería anexa es un negocio independiente y no está incluida en este servicio.",
+   e_open:"Abierto ahora · hasta las 11:00",e_today:"Cerrado · abre hoy a las 07:30",e_tom:"Cerrado · abre mañana a las 07:30",
+   r_t:"Restaurante",r_s:"Comidas y cenas",r_c:"Comidas",r_d:"Cenas",r_24:"Fuera de estos horarios, el restaurante ofrece opciones de comida las 24 horas.",cap_r:"Nuestro restaurante",
+   o_t:"Check-out",o_s:"12:00 · late check-out",o_n:"¿Necesitas más tiempo? Puedes ampliar la salida con late check-out.",o_14:"Hasta las 14:00",o_16:"Hasta las 16:00",
+   i_t:"Info general",i_s:"Contacto, mascotas y facturas",i_m:"Mascotas",i_mp:"12 € / noche",i_tel:"Teléfono",i_mail:"Correo",
+   i_f:'<b style="font-weight:600">Fumadores.</b> Las habitaciones son libres de humo. Su incumplimiento conlleva un recargo.',
+   i_fac:"Facturas disponibles bajo petición por correo.",i_btn:"Solicitar factura",i_call:"Llamar al hotel",i_mail2:"Escribir un correo",
+   foot:"Gracias por alojarte con nosotros.",
+   m_s:"Solicitud de factura",
+   m_b:"Hola, quisiera solicitar la factura de mi estancia.\n\nNombre completo:\nCódigo de reserva:\nNúmero de habitación:\n(Con uno de los dos es suficiente)\nFechas de la estancia:\nDatos de facturación (nombre o empresa, NIF/CIF y dirección):\n"},
+  en:{title:"Welcome · AS Hoteles Torrent",h1a:"Welcome",h1b:"home",go:"See information",
+   c_t:"Get connected",c_s:"Wi-Fi network and password",w_red:"Wi-Fi · network",w_pass:"Wi-Fi · password",copy:"Copy",copied:"Copied",
+   p_t:"Parking",p_s:"Code and how to get there",p_txt:'Enter the code <b style="font-weight:600">1492E</b> at the entrance.',cap_p:"Parking entrance",
+   d_t:"Breakfast buffet",d_s:"07:30 – 11:00 · prices",d_n1:"or until all planned breakfasts have been served",
+   d_a:"Pre-booked",d_a2:"book the day before",d_g:"Standard",d_g2:"on the day",d_k:"Children",d_k2:"up to 4 years old",
+   d_rec:"We recommend booking it at check-in.",d_ex:"Consumption only in the buffet dining room.",
+   d_caf:"The adjoining café is an independent business and is not included in this service.",
+   e_open:"Open now · until 11:00",e_today:"Closed · opens today at 07:30",e_tom:"Closed · opens tomorrow at 07:30",
+   r_t:"Restaurant",r_s:"Lunch and dinner",r_c:"Lunch",r_d:"Dinner",r_24:"Outside these hours, the restaurant offers food options 24 hours a day.",cap_r:"Our restaurant",
+   o_t:"Check-out",o_s:"12:00 · late check-out",o_n:"Need more time? You can extend your departure with a late check-out.",o_14:"Until 14:00",o_16:"Until 16:00",
+   i_t:"General information",i_s:"Contact, pets and invoices",i_m:"Pets",i_mp:"12 € / night",i_tel:"Phone",i_mail:"Email",
+   i_f:'<b style="font-weight:600">Smoking.</b> All rooms are smoke-free. Failure to comply carries a surcharge.',
+   i_fac:"Invoices available on request by email.",i_btn:"Request invoice",i_call:"Call the hotel",i_mail2:"Send an email",
+   foot:"Thank you for staying with us.",
+   m_s:"Invoice request",
+   m_b:"Hello, I would like to request the invoice for my stay.\n\nFull name:\nBooking reference:\nRoom number:\n(One of the two is enough)\nDates of stay:\nBilling details (name or company, tax ID and address):\n"},
+  fr:{title:"Bienvenue · AS Hoteles Torrent",h1a:"Bienvenue",h1b:"chez vous",go:"Voir les informations",
+   c_t:"Connexion",c_s:"Réseau et mot de passe Wi-Fi",w_red:"Wi-Fi · réseau",w_pass:"Wi-Fi · mot de passe",copy:"Copier",copied:"Copié",
+   p_t:"Parking",p_s:"Code et accès",p_txt:'Saisissez le code <b style="font-weight:600">1492E</b> à l’entrée.',cap_p:"Entrée du parking",
+   d_t:"Petit-déjeuner buffet",d_s:"07:30 – 11:00 · tarifs",d_n1:"ou jusqu’à ce que tous les petits-déjeuners prévus aient été servis",
+   d_a:"Réservé à l’avance",d_a2:"réservation la veille",d_g:"Standard",d_g2:"sur place",d_k:"Enfants",d_k2:"jusqu’à 4 ans",
+   d_rec:"Nous vous conseillons de le réserver à l’enregistrement.",d_ex:"À consommer uniquement dans la salle du buffet.",
+   d_caf:"La cafétéria attenante est un commerce indépendant et n’est pas incluse dans ce service.",
+   e_open:"Ouvert maintenant · jusqu’à 11:00",e_today:"Fermé · ouvre aujourd’hui à 07:30",e_tom:"Fermé · ouvre demain à 07:30",
+   r_t:"Restaurant",r_s:"Déjeuner et dîner",r_c:"Déjeuner",r_d:"Dîner",r_24:"En dehors de ces horaires, le restaurant propose des options de restauration 24 h/24.",cap_r:"Notre restaurant",
+   o_t:"Départ",o_s:"12:00 · départ tardif",o_n:"Besoin de plus de temps ? Vous pouvez prolonger votre départ avec un départ tardif.",o_14:"Jusqu’à 14:00",o_16:"Jusqu’à 16:00",
+   i_t:"Informations générales",i_s:"Contact, animaux et factures",i_m:"Animaux",i_mp:"12 € / nuit",i_tel:"Téléphone",i_mail:"E-mail",
+   i_f:'<b style="font-weight:600">Fumeurs.</b> Les chambres sont non-fumeurs. Tout manquement entraîne un supplément.',
+   i_fac:"Factures disponibles sur demande par e-mail.",i_btn:"Demander une facture",i_call:"Appeler l’hôtel",i_mail2:"Envoyer un e-mail",
+   foot:"Merci d’avoir choisi de séjourner chez nous.",
+   m_s:"Demande de facture",
+   m_b:"Bonjour, je souhaiterais demander la facture de mon séjour.\n\nNom complet :\nNuméro de réservation :\nNuméro de chambre :\n(L’un des deux suffit)\nDates du séjour :\nCoordonnées de facturation (nom ou société, numéro de TVA/NIF et adresse) :\n"}
+  };
+  var lang='es';
+  function t(k){return (T[lang]&&T[lang][k])||T.es[k]||''}
+
+  /* Estado del desayuno según la hora de Madrid */
+  function updateEstado(){
+    try{
+      var parts=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+      var H=+parts.find(function(x){return x.type==='hour'}).value%24,M=+parts.find(function(x){return x.type==='minute'}).value;
+      var m=H*60+M,open=m>=450&&m<660,est=document.getElementById('estado');
+      est.classList.toggle('on',open);
+      est.querySelector('span').textContent=open?t('e_open'):(m<450?t('e_today'):t('e_tom'));
+      var n=document.getElementById('now');n.style.left=(m/1440*100)+'%';n.style.display='block';
+    }catch(e){}
+  }
+
+  function applyLang(l){
+    lang=l;document.documentElement.lang=l;
+    document.querySelectorAll('[data-i18n]').forEach(function(e){var v=T[l][e.dataset.i18n];if(v!=null)e.innerHTML=v});
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});
+    document.title=T[l].title;
+    var f=document.getElementById('btnFactura');
+    f.href='mailto:astorrent@areas.com?subject='+encodeURIComponent(T[l].m_s)+'&body='+encodeURIComponent(T[l].m_b);
+    updateEstado();
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){applyLang(b.dataset.l)})});
+  var l0=null;try{l0=localStorage.getItem('lang')}catch(e){}
+  if(!T[l0]){var nl=(navigator.language||'es').slice(0,2).toLowerCase();l0=T[nl]?nl:'es'}
+  applyLang(l0);
+
   /* Copiar */
   document.querySelectorAll('button.copy').forEach(function(b){
     b.addEventListener('click',function(){
-      var t=document.getElementById(b.dataset.copy).textContent.trim();
-      var done=function(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1800)};
-      if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,done)}else{done()}
+      var txt=document.getElementById(b.dataset.copy).textContent.trim();
+      var done=function(){b.textContent=t('copied');b.classList.add('ok');setTimeout(function(){b.textContent=t('copy');b.classList.remove('ok')},1800)};
+      if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done,done)}else{done()}
     });
   });
 
@@ -273,16 +365,6 @@ footer .logo{width:64px;color:#fff;margin:0 auto 16px}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});
     phs.forEach(function(p){io.observe(p)});
   }else{phs.forEach(function(p){p.classList.add('in')})}
-
-  /* Estado del desayuno según la hora de Madrid */
-  try{
-    var parts=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
-    var H=+parts.find(function(x){return x.type==='hour'}).value%24,M=+parts.find(function(x){return x.type==='minute'}).value;
-    var m=H*60+M,open=m>=450&&m<660,est=document.getElementById('estado');
-    est.classList.toggle('on',open);
-    est.querySelector('span').textContent=open?'Abierto ahora · hasta las 11:00':(m<450?'Cerrado · abre hoy a las 07:30':'Cerrado · abre mañana a las 07:30');
-    var n=document.getElementById('now');n.style.left=(m/1440*100)+'%';n.style.display='block';
-  }catch(e){}
 })();
 </script>
 </body>
